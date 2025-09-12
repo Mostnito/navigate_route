@@ -1,10 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:navigate_route/screens/home_screen.dart';
+import 'package:navigate_route/providers/data_provider.dart';
 import 'package:navigate_route/screens/detail_screen.dart';
+import 'package:navigate_route/screens/home_screen.dart';
 import 'package:navigate_route/screens/third_screen.dart';
+import 'package:provider/provider.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(
+    ChangeNotifierProvider(
+      create: (context) => DataProvider(),
+      child: const MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
